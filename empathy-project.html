@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Empathy Project — Y Noit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: rgba(201,168,76,0.15);
+    --navy: #0A1628;
+    --navy-mid: #132036;
+    --cream: #F7F2EA;
+    --muted: #7A8FA6;
+    --rose: #C4847A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Ambient background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 80%, rgba(196,132,122,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 0 80px;
+    animation: fadeUp 1.4s ease forwards;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 300;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--muted);
+    margin: 24px 0 48px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .hero-tagline {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 10px 24px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 200;
+  }
+
+  .divider {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 60px 0;
+    opacity: 0.5;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 80px 0;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 200;
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 300;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 28px;
+  }
+
+  .section h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: rgba(247,242,234,0.8);
+    margin-bottom: 20px;
+    line-height: 1.9;
+  }
+
+  /* ── MANIFESTO ── */
+  .manifesto {
+    background: var(--navy-mid);
+    border-left: 3px solid var(--gold);
+    padding: 40px 48px;
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .manifesto::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: var(--gold);
+    opacity: 0.1;
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .manifesto p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  /* ── PILLARS ── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+    margin: 40px 0;
+  }
+
+  .pillar {
+    background: var(--navy-mid);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+
+  .pillar::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .pillar:hover::after { transform: scaleX(1); }
+  .pillar:hover { background: rgba(19,32,54,0.8); }
+
+  .pillar-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .pillar p {
+    font-size: 0.95rem;
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── EPISODES ── */
+  .episodes {
+    margin: 40px 0;
+  }
+
+  .episode {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    align-items: flex-start;
+    transition: padding-left 0.3s ease;
+  }
+
+  .episode:hover { padding-left: 12px; }
+
+  .ep-num {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    color: var(--gold);
+    opacity: 0.5;
+    min-width: 32px;
+    padding-top: 4px;
+    font-weight: 200;
+    letter-spacing: 2px;
+  }
+
+  .ep-content {}
+
+  .ep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+
+  .ep-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ── TOOLS ── */
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 32px 0;
+  }
+
+  .tool-tag {
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 8px 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    font-weight: 200;
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .tool-tag:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .tool-tag.new {
+    border-color: rgba(196,132,122,0.4);
+    color: var(--rose);
+  }
+
+  /* ── VISION ── */
+  .vision-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+  }
+
+  .vision-card {
+    background: linear-gradient(135deg, var(--navy-mid), rgba(10,22,40,0.8));
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 36px 28px;
+    border-radius: 2px;
+  }
+
+  .vision-card-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .vision-card p {
+    font-size: 0.98rem;
+    margin: 0;
+    line-height: 1.8;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center;
+    padding: 100px 0;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--cream);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .closing h2 span { color: var(--gold); }
+
+  .closing p {
+    max-width: 500px;
+    margin: 0 auto 40px;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .closing-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    font-weight: 200;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .wrap { padding: 0 24px; }
+    .manifesto { padding: 28px 24px; }
+    .pillars { grid-template-columns: 1fr; }
+    .vision-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Creative Portfolio — Y Noit — @YNoit</div>
+    <h1>The<br><em>Empathy</em><br>Project</h1>
+    <p class="hero-sub">Promoting genuine human connection through original stories — using AI the way it was always meant to be used: to assist, not replace.</p>
+    <div class="hero-tagline">You Are Not Alone In This</div>
+  </div>
+
+  <!-- WHAT IT IS -->
+  <div class="section">
+    <div class="section-label">The Essence</div>
+    <h2>A passion project built on one<br><em>radical idea</em></h2>
+    <div class="manifesto">
+      <p>In a world increasingly shaped by artificial intelligence, the most revolutionary act is a simple human one — to make someone feel truly seen, heard, and less alone. The Empathy Project exists to prove that technology, when guided by the right hands and the right heart, does not diminish our humanity. It amplifies it.</p>
+    </div>
+    <p>Every story on Y Noit — whether rooted in real life, imagination, science, psychology or the supernatural — serves a single purpose: to build a bridge between one human being and another. To whisper across the noise of the internet: <em>you are not wandering alone.</em></p>
+  </div>
+
+  <!-- PILLARS -->
+  <div class="section">
+    <div class="section-label">The Values</div>
+    <h2>What this project<br><em>stands for</em></h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">💙</div>
+        <div class="pillar-title">Empathy First</div>
+        <p>Every story begins and ends with the question: will this make someone feel less alone? If the answer is yes, it belongs here.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🕊️</div>
+        <div class="pillar-title">Compassionate Dialogue</div>
+        <p>Open, respectful conversation across difference. No shame. No judgment. Just the quiet courage of being honest with each other.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🤝</div>
+        <div class="pillar-title">Real Connection</div>
+        <p>Not followers. Not metrics. Human beings finding each other through a shared story and recognizing something true in themselves.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">✨</div>
+        <div class="pillar-title">AI With Intention</div>
+        <p>Technology is a tool. The Empathy Project demonstrates what becomes possible when the right person picks it up with the right purpose.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EPISODES -->
+  <div class="section">
+    <div class="section-label">The Stories</div>
+    <h2>Original content that<br><em>meets people where they are</em></h2>
+    <p>Each episode of Y Noit is rooted in original writing — blending psychology, lived experience, social observation and imagination into stories that resonate across backgrounds and generations.</p>
+    <div class="episodes">
+      <div class="episode">
+        <div class="ep-num">01</div>
+        <div class="ep-content">
+          <div class="ep-title">You're Not Broken — You're Being Measured Wrong</div>
+          <p class="ep-desc">Neurodiversity, intelligence and why the systems we built to measure human potential were never built for all humans.</p>
+        </div>
+      </div>
+      <div class="episode">
+        <div class="ep-num">02</div>
+        <div class="ep-content">
+          <div class="ep-title">You Are Not Hiding From Love — Love Is Hiding From You</div>
+          <p class="ep-desc">The psychology of fear of intimacy and why being truly seen can feel more terrifying than staying alone.</p>
+        </div>
+      </div>
+      <div class="episode">
+        <div class="ep-num">03</div>
+        <div class="ep-content">
+          <div class="ep-title">Why You Sabotage Every Good Relationship</div>
+          <p class="ep-desc">How attachment wounds make safety feel like danger and what it takes to finally receive what you deserve.</p>
+        </div>
+      </div>
+      <div class="episode">
+        <div class="ep-num">04</div>
+        <div class="ep-content">
+          <div class="ep-title">Why Men Say They Want Low Maintenance But Date the Opposite</div>
+          <p class="ep-desc">The gap between stated preferences and actual choices — and what it reveals about unexamined emotional wiring.</p>
+        </div>
+      </div>
+      <div class="episode">
+        <div class="ep-num">05</div>
+        <div class="ep-content">
+          <div class="ep-title">Gen Z Is Buying Flip Phones — And It Makes Total Sense</div>
+          <p class="ep-desc">Historical nostalgia, dopamine diets and a generation's quiet search for presence in a distracted world.</p>
+        </div>
+      </div>
+      <div class="episode">
+        <div class="ep-num">06</div>
+        <div class="ep-content">
+          <div class="ep-title">What Your Opinion On Cats Says About You Psychologically</div>
+          <p class="ep-desc">Feline consent, the history of the crazy cat lady and what boundaries in relationships actually look like.</p>
+        </div>
+      </div>
+      <div class="episode">
+        <div class="ep-num">07</div>
+        <div class="ep-content">
+          <div class="ep-title">Why Everyone Around You Seems Angrier Than Before</div>
+          <p class="ep-desc">The documented psychological aftermath of the pandemic and why society is still operating at its emotional limits.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="section">
+    <div class="section-label">The Craft</div>
+    <h2>A human-led,<br><em>AI-assisted</em> workflow</h2>
+    <p>The Empathy Project is proof of concept for what thoughtful, intentional AI use looks like in creative work. Every tool serves the story — never the other way around.</p>
+    <div class="tools-grid">
+      <div class="tool-tag">Original Writing</div>
+      <div class="tool-tag">ElevenLabs</div>
+      <div class="tool-tag">Speechify</div>
+      <div class="tool-tag">Adobe Firefly</div>
+      <div class="tool-tag">Microsoft Copilot</div>
+      <div class="tool-tag">Canva</div>
+      <div class="tool-tag">Claude AI</div>
+      <div class="tool-tag new">Google Flow ✦ Exploring</div>
+    </div>
+    <p style="font-style:italic; color: var(--muted); font-size:0.95rem;">The soul of every story is human. The tools simply carry it further than one person could alone.</p>
+  </div>
+
+  <!-- VISION -->
+  <div class="section">
+    <div class="section-label">The Vision</div>
+    <h2>Where this is<br><em>going</em></h2>
+    <div class="vision-cards">
+      <div class="vision-card">
+        <div class="vision-card-title">The Living Room</div>
+        <p>A future app where each story has its own symbol. People choose the symbol that resonated. They find others who chose the same one. Real human beings — connecting over a shared feeling.</p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-title">The Antidote</div>
+        <p>Different from dating apps. Different from social media. A space built not for performance or romance — but for the rarest thing the internet has forgotten how to offer: genuine belonging.</p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-card-title">The Promise</div>
+        <p>To reduce the fear around AI's advancement by showing what it looks like when technology is guided by empathy, intention and love — rather than engagement metrics and profit.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <h2>This space is not<br>about <span>negativity.</span></h2>
+    <p>It is about the quiet, radical act of reminding each other that we are not as alone as we feel.</p>
+    <div class="closing-tag">@YNoit — You Are Not Alone In This 🌙</div>
+  </div>
+
+</div>
+
+<script>
+  // Scroll reveal
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
